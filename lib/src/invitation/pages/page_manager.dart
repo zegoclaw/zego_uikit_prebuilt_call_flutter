@@ -626,10 +626,12 @@ class ZegoCallInvitationPageManager {
 
     if (code.isNotEmpty) {
       ZegoLoggerService.logInfo(
-        'local accept invitation is failed, ignore',
+        'local accept invitation is failed, restore to idle',
         tag: 'call-invitation',
         subTag: 'page manager',
       );
+
+      restoreToIdle();
 
       return;
     }
