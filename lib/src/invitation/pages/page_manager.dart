@@ -1387,6 +1387,9 @@ class ZegoCallInvitationPageManager {
       ..inviter = ZegoUIKitUser(id: inviter.id, name: inviter.name)
       ..type = type;
 
+    /// 在线邀请场景也需要传递 requiredInviter 配置
+    _offlineRequiredInviter = callInvitationData.config.requiredInviter;
+
     ZegoLoggerService.logInfo(
       'update invitation data:$_invitationData',
       tag: 'call-invitation',
