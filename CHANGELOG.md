@@ -1,3 +1,8 @@
+## 4.24.2
+
+- Features
+    - iOS: add Swift Package Manager support (Flutter 3.44+). Existing CocoaPods integration path remains functional. See `SPM_MIGRATION.md` for usage and limitations.
+
 ## 4.24.1
 
 - Bugs
