@@ -1,6 +1,7 @@
 // Dart imports:
 import 'dart:async';
 import 'dart:core';
+import 'dart:developer' as developer;
 import 'dart:io' show Platform;
 import 'dart:ui';
 
@@ -380,6 +381,12 @@ class _ZegoUIKitPrebuiltCallState extends State<ZegoUIKitPrebuiltCall>
 
   @override
   void dispose() {
+    developer.log(
+      '[call.dart dispose] caller stack:',
+      name: 'zego_uikit_prebuilt_call.debug',
+      stackTrace: StackTrace.current,
+    );
+
     super.dispose();
 
     // Clean up proximity sensor resources

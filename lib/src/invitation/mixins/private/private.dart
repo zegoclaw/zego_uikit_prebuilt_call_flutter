@@ -728,6 +728,12 @@ class ZegoCallInvitationServicePrivateImpl
   }
 
   Future<void> clearInvitation() async {
+    developer.log(
+      '[private.clearInvitation] caller stack:',
+      name: 'zego_uikit_prebuilt_call.debug',
+      stackTrace: StackTrace.current,
+    );
+
     ZegoUIKitPrebuiltCallInvitationService().private.updateLocalInvitingUsers(
       [],
     );
@@ -766,12 +772,23 @@ class ZegoCallInvitationServicePrivateImpl
     required ZegoCallInvitationData invitationData,
     required List<ZegoUIKitUser> invitingInvitees,
   }) async {
+    developer.log(
+      '[cancelGroupCallInvitation] caller stack: invitationID=${invitationData.invitationID}, callID=${invitationData.callID}',
+      name: 'zego_uikit_prebuilt_call.debug',
+      stackTrace: StackTrace.current,
+    );
+
     if (ZegoPluginAdapter().getPlugin(ZegoUIKitPluginType.signaling) == null) {
       ZegoLoggerService.logInfo(
         'signaling plugin is null',
         tag: 'call-invitation',
         subTag:
             'service private(${identityHashCode(this)}), cancel group call invitation',
+      );
+      developer.log(
+        '[cancelGroupCallInvitation] path=signaling_plugin_null caller stack:',
+        name: 'zego_uikit_prebuilt_call.debug',
+        stackTrace: StackTrace.current,
       );
 
       return;
@@ -787,8 +804,19 @@ class ZegoCallInvitationServicePrivateImpl
       subTag:
           'service private(${identityHashCode(this)}), cancel group call invitation',
     );
+    developer.log(
+      '[cancelGroupCallInvitation] path=invitationData_logged caller stack:',
+      name: 'zego_uikit_prebuilt_call.debug',
+      stackTrace: StackTrace.current,
+    );
 
     if (_pageManager?.isNobodyAccepted ?? false) {
+      developer.log(
+        '[cancelGroupCallInvitation] path=isNobodyAccepted_true caller stack: advanceMode=${_pageManager?.isAdvanceInvitationMode}',
+        name: 'zego_uikit_prebuilt_call.debug',
+        stackTrace: StackTrace.current,
+      );
+
       if (_pageManager?.isAdvanceInvitationMode ?? true) {
         await ZegoUIKit()
             .getSignalingPlugin()
@@ -805,6 +833,11 @@ class ZegoCallInvitationServicePrivateImpl
             tag: 'call-invitation',
             subTag:
                 'service private(${identityHashCode(this)}), cancel group call invitation',
+          );
+          developer.log(
+            '[cancelGroupCallInvitation] path=cancelAdvanceInvitation_done caller stack: result=$result',
+            name: 'zego_uikit_prebuilt_call.debug',
+            stackTrace: StackTrace.current,
           );
         });
       } else {
@@ -823,6 +856,11 @@ class ZegoCallInvitationServicePrivateImpl
             subTag:
                 'service private(${identityHashCode(this)}), cancel group call invitation',
           );
+          developer.log(
+            '[cancelGroupCallInvitation] path=cancelInvitation_done caller stack: result=$result',
+            name: 'zego_uikit_prebuilt_call.debug',
+            stackTrace: StackTrace.current,
+          );
         });
       }
     } else {
@@ -831,6 +869,11 @@ class ZegoCallInvitationServicePrivateImpl
         tag: 'call-invitation',
         subTag:
             'service private(${identityHashCode(this)}), cancel group call invitation',
+      );
+      developer.log(
+        '[cancelGroupCallInvitation] path=already_some_one_accept_noop caller stack:',
+        name: 'zego_uikit_prebuilt_call.debug',
+        stackTrace: StackTrace.current,
       );
     }
   }

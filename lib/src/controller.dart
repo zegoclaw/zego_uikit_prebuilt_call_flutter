@@ -1,5 +1,6 @@
 // Dart imports:
 import 'dart:async';
+import 'dart:developer' as developer;
 import 'dart:io' show Platform;
 
 // Package imports:
@@ -105,6 +106,12 @@ class ZegoUIKitPrebuiltCallController
     bool showConfirmation = false,
     ZegoCallEndReason reason = ZegoCallEndReason.localHangUp,
   }) async {
+    developer.log(
+      '[controller.hangUp] caller stack: reason=$reason, showConfirmation=$showConfirmation',
+      name: 'zego_uikit_prebuilt_call.debug',
+      stackTrace: StackTrace.current,
+    );
+
     if (ZegoUIKit().getRoom().id.isEmpty) {
       ZegoLoggerService.logInfo(
         'hang up, not in call',
